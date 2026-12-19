@@ -1,0 +1,797 @@
+
+/* =========================================
+   THE HIDDEN SCROLL — LANDING PAGE
+   Shinobi Tales · Ivory / Ink / Crimson / Gold
+========================================= */
+
+.landing-page {
+  --page-ivory: #f5f0e6;
+  --page-paper: #eee4d3;
+  --page-white: #fffdf8;
+  --page-ink: #30231e;
+  --page-brown: #3b2922;
+  --page-crimson: #8f2435;
+  --page-crimson-dark: #701b2a;
+  --page-gold: #c5a46b;
+  --page-muted: #796b5d;
+
+  width: 100%;
+  overflow: clip;
+  background: var(--page-ivory);
+  color: var(--page-ink);
+}
+
+.landing-page section {
+  position: relative;
+  scroll-margin-top: 78px;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(35px, 5vw, 85px);
+  padding: 75px 8% 95px;
+  background:
+    radial-gradient(
+      ellipse at 82% 50%,
+      rgba(197, 164, 107, 0.13),
+      transparent 43%
+    ),
+    var(--page-ivory);
+  border-left: 5px solid var(--page-crimson);
+}
+
+.landing-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 650px;
+  justify-self: end;
+}
+
+.landing-eyebrow,
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--page-crimson);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.8px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.landing-eyebrow svg,
+.section-eyebrow svg {
+  color: var(--page-gold);
+}
+
+.landing-hero h1 {
+  margin: 28px 0 25px;
+  color: var(--page-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(48px, 5.1vw, 76px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+
+.landing-hero h1 span {
+  display: inline-block;
+  color: var(--page-crimson);
+  font-style: italic;
+}
+
+.landing-hero-content > p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-top: 34px;
+}
+
+.landing-primary-btn,
+.landing-secondary-btn {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 25px;
+  border-radius: 0;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.landing-primary-btn {
+  border: 1px solid var(--page-crimson);
+  background: var(--page-crimson);
+  color: #fffaf2;
+  box-shadow: 0 9px 22px rgba(80, 27, 34, 0.16);
+}
+
+.landing-primary-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--page-crimson-dark);
+  background: var(--page-crimson-dark);
+  box-shadow: 0 13px 28px rgba(80, 27, 34, 0.23);
+}
+
+.landing-secondary-btn {
+  border: 1px solid #bba991;
+  background: transparent;
+  color: var(--page-brown);
+}
+
+.landing-secondary-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--page-crimson);
+  background: rgba(143, 36, 53, 0.06);
+  color: var(--page-crimson);
+}
+
+.landing-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 42px;
+  color: #8b7861;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.landing-hero-note svg {
+  flex-shrink: 0;
+  color: var(--page-gold);
+}
+
+/* Hero artwork stays beside the text */
+
+.landing-hero-art {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+}
+
+.landing-hero-art img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  max-height: 510px;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 25px rgba(49, 31, 22, 0.19));
+  animation: heroArtworkReveal 1.1s ease both;
+}
+
+.hero-art-caption {
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  padding: 13px 22px;
+  border: 1px solid var(--page-gold);
+  background: var(--page-brown);
+  color: #f8ead4;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  box-shadow: 0 10px 25px rgba(35, 23, 18, 0.2);
+}
+
+.hero-bottom-decoration {
+  position: absolute;
+  bottom: 22px;
+  left: 8%;
+  color: #9b876b;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 9px;
+}
+
+/* =========================================
+   STORY SECTION — DARK INK
+========================================= */
+
+.landing-story {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 85px 9%;
+  text-align: center;
+  background:
+    linear-gradient(rgba(48, 35, 30, 0.96), rgba(48, 35, 30, 0.96)),
+    var(--page-brown);
+  color: #f8efe2;
+}
+
+.landing-story .section-eyebrow {
+  color: var(--page-gold);
+}
+
+.story-flower {
+  margin: 22px auto 15px;
+  color: #c68b77;
+}
+
+.landing-story h2 {
+  max-width: 950px;
+  margin: 15px auto 20px;
+  color: #fff8ec;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.landing-story p {
+  max-width: 760px;
+  margin: 20px auto 0;
+  color: #d0c0ad;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.landing-features {
+  min-height: 590px;
+  padding: 100px 8% 110px;
+  text-align: center;
+  background: var(--page-paper);
+}
+
+.landing-section-inner {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.landing-features .section-eyebrow {
+  color: var(--page-crimson);
+}
+
+.landing-features h2 {
+  max-width: 850px;
+  margin: 18px auto 55px;
+  color: var(--page-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.landing-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.landing-feature-card {
+  position: relative;
+  min-height: 300px;
+  padding: 34px 32px;
+  overflow: hidden;
+  border: 1px solid #d9cbb8;
+  border-top: 4px solid var(--page-brown);
+  background: var(--page-white);
+  box-shadow: 0 12px 30px rgba(53, 36, 26, 0.07);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.landing-feature-card:nth-child(3) {
+  border-top-color: var(--page-crimson);
+}
+
+.landing-feature-card:hover {
+  transform: translateY(-8px);
+  border-color: #c3a77d;
+  box-shadow: 0 20px 40px rgba(53, 36, 26, 0.13);
+}
+
+.feature-number {
+  position: absolute;
+  top: 24px;
+  right: 27px;
+  color: #cbb99e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.feature-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 22px 0 27px;
+  border: 1px solid rgba(197, 164, 107, 0.3);
+  border-radius: 50%;
+  background: var(--page-brown);
+  color: var(--page-gold);
+}
+
+.landing-feature-card h3 {
+  margin: 0 0 13px;
+  color: var(--page-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.landing-feature-card p {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.feature-line {
+  display: block;
+  width: 43px;
+  height: 3px;
+  margin-top: 27px;
+  background: var(--page-crimson);
+}
+
+/* =========================================
+   CALL TO ACTION — CRIMSON
+========================================= */
+
+.landing-cta {
+  position: relative;
+  isolation: isolate;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 85px 7%;
+  overflow: hidden;
+  text-align: center;
+  background: var(--page-crimson);
+  color: #fff7e9;
+}
+
+.landing-cta::before,
+.landing-cta::after {
+  position: absolute;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.045);
+  font-family: Georgia, serif;
+  font-size: clamp(130px, 20vw, 260px);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.landing-cta::before {
+  content: "忍";
+  top: -30px;
+  left: 4%;
+}
+
+.landing-cta::after {
+  content: "巻";
+  right: 5%;
+  bottom: -60px;
+}
+
+.landing-cta .section-eyebrow {
+  color: var(--page-gold);
+}
+
+.cta-decoration {
+  margin-bottom: 22px;
+  color: var(--page-gold);
+}
+
+.landing-cta h2 {
+  max-width: 950px;
+  margin: 20px 0 15px;
+  color: #fff8ec;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4.3vw, 55px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.landing-cta p {
+  margin: 0 0 30px;
+  color: #ead4c6;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.landing-cta .landing-primary-btn {
+  border-color: var(--page-gold);
+  background: var(--page-gold);
+  color: var(--page-ink);
+  box-shadow: none;
+}
+
+.landing-cta .landing-primary-btn:hover {
+  border-color: #e0c38f;
+  background: #e0c38f;
+}
+
+/* =========================================
+   TEXT AND PAGE ANIMATIONS
+========================================= */
+
+.landing-hero-content > *,
+.landing-section-inner > *,
+.landing-cta > * {
+  animation: textReveal 0.8s ease both;
+}
+
+.landing-hero-content > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.landing-hero-content > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.landing-hero-content > *:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.landing-hero-content > *:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.landing-hero-content > *:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+.landing-story .landing-section-inner > *,
+.landing-features .landing-section-inner > *,
+.landing-cta > * {
+  animation: textReveal 0.8s ease both;
+}
+
+.landing-feature-card {
+  animation: cardReveal 0.8s ease both;
+}
+
+.landing-feature-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.landing-feature-card:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroArtworkReveal {
+  from {
+    opacity: 0;
+    transform: translateX(25px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* =========================================
+   LARGE TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+  .landing-hero {
+    min-height: 620px;
+    gap: 30px;
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .landing-hero h1 {
+    font-size: clamp(43px, 5.2vw, 62px);
+  }
+
+  .landing-hero-art {
+    min-height: 350px;
+  }
+
+  .landing-hero-art img {
+    max-height: 430px;
+  }
+
+  .landing-feature-grid {
+    gap: 17px;
+  }
+
+  .landing-feature-card {
+    padding: 28px 23px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 850px) {
+  .landing-hero {
+    min-height: 570px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 22px;
+    padding: 65px 5% 85px;
+  }
+
+  .landing-hero h1 {
+    font-size: clamp(38px, 5.3vw, 51px);
+    letter-spacing: -1.5px;
+  }
+
+  .landing-hero-content > p {
+    font-size: 14px;
+  }
+
+  .landing-hero-art {
+    min-height: 300px;
+  }
+
+  .landing-hero-art img {
+    max-height: 350px;
+  }
+
+  .landing-actions {
+    gap: 10px;
+  }
+
+  .landing-primary-btn,
+  .landing-secondary-btn {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+
+  .landing-story {
+    min-height: 320px;
+    padding: 75px 7%;
+  }
+
+  .landing-features {
+    padding: 80px 6%;
+  }
+
+  .landing-feature-card {
+    min-height: 285px;
+    padding: 25px 20px;
+  }
+
+  .landing-feature-card h3 {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .landing-page section {
+    scroll-margin-top: 68px;
+  }
+
+  .landing-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 65px 7% 85px;
+  }
+
+  .landing-hero-content {
+    max-width: 100%;
+    justify-self: start;
+  }
+
+  .landing-hero h1 {
+    margin: 22px 0;
+    font-size: clamp(43px, 11vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+  }
+
+  .landing-hero-content > p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .landing-actions {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 27px;
+  }
+
+  .landing-actions a {
+    width: 100%;
+  }
+
+  .landing-hero-note {
+    margin-top: 28px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .landing-hero-art {
+    width: 100%;
+    min-height: 0;
+    max-width: 520px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+
+  .landing-hero-art img {
+    width: 100%;
+    max-height: 350px;
+  }
+
+  .hero-art-caption {
+    right: 0;
+    bottom: -10px;
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+
+  .hero-bottom-decoration {
+    bottom: 20px;
+    left: 7%;
+    font-size: 12px;
+    letter-spacing: 6px;
+  }
+
+  .landing-story {
+    min-height: 0;
+    padding: 75px 7%;
+  }
+
+  .landing-story h2,
+  .landing-features h2,
+  .landing-cta h2 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+
+  .landing-story p {
+    font-size: 14px;
+  }
+
+  .landing-features {
+    min-height: 0;
+    padding: 75px 7%;
+  }
+
+  .landing-features h2 {
+    margin-bottom: 35px;
+  }
+
+  .landing-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .landing-feature-card {
+    min-height: 245px;
+    padding: 28px;
+  }
+
+  .landing-cta {
+    min-height: 340px;
+    padding: 75px 7%;
+  }
+
+  .landing-cta p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .landing-hero {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .landing-hero h1 {
+    font-size: 40px;
+  }
+
+  .landing-eyebrow,
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .landing-feature-card {
+    padding: 23px;
+  }
+
+  .hero-bottom-decoration {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page *,
+  .landing-page *::before,
+  .landing-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

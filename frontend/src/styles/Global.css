@@ -1,0 +1,297 @@
+
+/* =========================================
+   THE HIDDEN SCROLL — GLOBAL DESIGN SYSTEM
+   Ivory • Ink • Crimson • Antique Gold
+========================================= */
+
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #352722;
+  background: #f8f3e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --ivory: #f8f3e9;
+  --paper: #fffdf8;
+  --parchment: #eee2d1;
+  --beige: #d9c7b2;
+  --sakura: #efd9d5;
+
+  --crimson: #a12e42;
+  --crimson-dark: #792234;
+  --crimson-light: #c16b72;
+
+  --ink: #352722;
+  --ink-soft: #493630;
+  --ink-muted: #77665a;
+
+  --gold: #b18b53;
+  --gold-light: #d3b47e;
+
+  --muted: #89786c;
+  --border: #dfd1bf;
+
+  --shadow-soft: 0 12px 35px rgba(48, 32, 25, 0.07);
+  --shadow-deep: 0 20px 55px rgba(32, 21, 18, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ink);
+}
+
+p {
+  line-height: 1.7;
+}
+
+::selection {
+  background: #d9b5a7;
+  color: #352722;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #9b8170;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson);
+}
+
+/* COMMON BUTTONS */
+
+.primary-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  border: 1px solid var(--crimson);
+  border-radius: 3px;
+  background: var(--crimson);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  background: var(--crimson-dark);
+}
+
+.secondary-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.secondary-button:hover {
+  border-color: var(--gold);
+  background: var(--parchment);
+  color: var(--crimson);
+}
+
+/* COMMON LABELS */
+
+.eyebrow {
+  color: var(--crimson);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  margin: 12px 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.section-description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* STATUS LABELS */
+
+.status-approved,
+.status-completed {
+  background: #e8f1e5;
+  color: #47734a;
+}
+
+.status-pending,
+.status-under-review {
+  background: #fff1d9;
+  color: #9b6a20;
+}
+
+.status-rejected {
+  background: #fbe5e5;
+  color: #a52f48;
+}
+
+.status-submitted {
+  background: #e9edf8;
+  color: #536a9b;
+}
+
+/* MODALS */
+
+.modal-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(35, 25, 21, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  width: min(100%, 650px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--beige);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow-deep);
+}
+
+/* ANIMATION HELPERS */
+
+.fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(177, 139, 83, 0.65);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
